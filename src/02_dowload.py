@@ -11,7 +11,12 @@ SPECIES = {
     "blackbird": ("Turdus", "merula"),
     "robin": ("Erithacus", "rubecula"),
 }
-N = 80
+N = 100
+
+ROOT = Path(__file__).resolve().parent.parent   # project root (parent of src)
+RAW = ROOT / "data" / "raw"
+RAW.mkdir(parents=True, exist_ok=True)
+print("Saving to:", RAW, flush=True)
 
 def fetch_page(gen, sp, page):
     for attempt in range(4):
@@ -25,12 +30,6 @@ def fetch_page(gen, sp, page):
             print(f"  API attempt {attempt+1} failed: {e!r}", flush=True)
             time.sleep(5 * (attempt + 1))
     return None
-
-
-ROOT = Path(__file__).resolve().parent.parent   # project root (parent of src)
-RAW = ROOT / "data" / "raw"
-RAW.mkdir(parents=True, exist_ok=True)
-print("Saving to:", RAW, flush=True)
 
 rows = []
 for label, (gen, sp) in SPECIES.items():
@@ -82,5 +81,5 @@ for label, (gen, sp) in SPECIES.items():
                      "length": x["length"], "file": path.name})
 
 df = pd.DataFrame(rows)
-df.to_csv("data/metadata.csv", index=False)
+df.to_csv(ROOT / "data" / "metadata.csv", index=False)
 print(df.species.value_counts())
