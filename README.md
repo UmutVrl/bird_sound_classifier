@@ -19,3 +19,58 @@ test 43 recordings {'great_tit': 126, 'robin': 105, 'blackbird': 48}
 
 Day02: 
 
+- model predictions:
+Dummy, accuracy about 0.33 and macro-F1 about 0.17
+SVMs at 0.7-0.8 Macro-F1 (noisy environment), RBF (Gaussian) kernel would be better than linear kernel
+Robin and great tit confused
+
+- build mel-log spectograms from clips
+(1959, 64, 216) -100.0 28.316755
+190 ['great_tit_1198166_7.wav', 'great_tit_1198166_8.wav', 'great_tit_1198164_0.wav',
+'great_tit_1198164_1.wav', 'great_tit_1196264_1.wav', 'great_tit_1167212_6.wav', 
+'great_tit_1152620_7.wav', 'great_tit_1137711_8.wav', 'great_tit_1100198_4.wav', 'great_tit_1096000_6.wav']
+[-67.6 -24.8  -6.1   0.2   7.1  13.3  18.4]
+-67.6 robin_1141058_4.wav
+-67.6 robin_1141058_5.wav
+-67.4 robin_1141058_0.wav
+-67.3 robin_1141058_3.wav
+-67.2 robin_1141058_2.wav
+-67.0 robin_1141058_1.wav
+-38.9 robin_1045694_5.wav
+-37.6 robin_1152453_8.wav
+-30.7 robin_1189985_1.wav
+-30.6 robin_982212_7.wav
+species
+robin        110
+great_tit     71
+blackbird      9
+Name: count, dtype: int64
+
+- filter silent-clips
+190 clips have a max below 0 dB; to investigate
+THR=-25 (drop 20 clips 1%)
+dropped: 20 {'robin': 16, 'great_tit': 4}
+kept: 1939
+
+- dummy and SVM baseline calculations
+
+A lower-than-perfect SVM score, RBF SVM better than linear SVM and robin and great tit confusion predictions were correct. 
+Dummy always guesses robin. SVms are far above the dummy. 
+74 of 79 correct = 94%. (blackbird),  86 of 102 correct = 84%.(great tit), 81 of 125 correct = 65%(robin)
+
+labels: ['blackbird', 'great_tit', 'robin'] features: (1939, 128)
+dummy CV macro-F1 0.166 +- 0.011 | val macro-F1 0.193
+[[  0   0  79]
+ [  0   0 102]
+ [  0   0 125]]
+svm_linear CV macro-F1 0.76 +- 0.035 | val macro-F1 0.775
+[[75  3  1]
+ [ 1 82 19]
+ [ 9 40 76]]
+svm_rbf CV macro-F1 0.784 +- 0.077 | val macro-F1 0.808
+[[74  4  1]
+ [ 0 86 16]
+ [ 0 44 81]]
+
+
+Day03: 
