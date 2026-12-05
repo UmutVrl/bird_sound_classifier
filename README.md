@@ -74,3 +74,36 @@ svm_rbf CV macro-F1 0.784 +- 0.077 | val macro-F1 0.808
 
 
 Day03: 
+
+              precision    recall  f1-score   support
+
+   blackbird       1.00      0.96      0.98        48
+   great_tit       0.80      0.71      0.75       126
+       robin       0.67      0.77      0.72       100
+
+    accuracy                           0.78       274
+   macro avg       0.82      0.81      0.82       274
+weighted avg       0.79      0.78      0.78       274
+
+Robin has the lowest precision and F1
+Great tit has the lowest recall
+
+[[46  0  2]
+ [ 0 90 36]
+ [ 0 23 77]]
+
+model error: 
+36 great tit clips were called robin, and 23 robin clips were called great tit
+
+- CNN
+25 0.838
+26 0.856
+27 0.861
+28 0.872
+29 0.868
+best val macro-F1 0.872
+
+SVM: final test macro-F1: 0.816 , with the confusion matrix. 
+(0.98+0.75+0.72)/3 = 0.816 blackbird 96%, great tit 71%, and robin 77% are recall values
+
+CNN: best validation macro-F1 0.872
