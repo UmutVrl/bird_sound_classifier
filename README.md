@@ -107,3 +107,25 @@ SVM: final test macro-F1: 0.816 , with the confusion matrix.
 (0.98+0.75+0.72)/3 = 0.816 blackbird 96%, great tit 71%, and robin 77% are recall values
 
 CNN: best validation macro-F1 0.872
+
+Day04: 
+
+- CNN test and decision
+test clips: 274
+CNN test macro-F1 0.835
+[[46  0  2]
+ [ 5 93 28]
+ [ 0 16 84]]
+              precision    recall  f1-score   support
+
+   blackbird       0.90      0.96      0.93        48
+   great_tit       0.85      0.74      0.79       126
+       robin       0.74      0.84      0.79       100
+
+    accuracy                           0.81       274
+   macro avg       0.83      0.85      0.84       274
+weighted avg       0.82      0.81      0.81       274
+
+
+- CNN scores 0.835 macro-F1 on the test set, above the SVM's 0.816.
+- CNN advantage over SVM considering greta tits & robin confusion.(0.67 to 0.74 although great tit recall remains 0.74)
