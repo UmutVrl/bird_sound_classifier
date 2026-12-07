@@ -126,6 +126,24 @@ CNN test macro-F1 0.835
    macro avg       0.83      0.85      0.84       274
 weighted avg       0.82      0.81      0.81       274
 
+CNN scores 0.835 macro-F1 on the test set, above the SVM's 0.816.
+CNN advantage over SVM considering greta tits & robin confusion.(0.67 to 0.74 although great tit recall remains 0.74)
 
-- CNN scores 0.835 macro-F1 on the test set, above the SVM's 0.816.
-- CNN advantage over SVM considering greta tits & robin confusion.(0.67 to 0.74 although great tit recall remains 0.74)
+- Raspi Setup
+
+$uname -m
+$cat /etc/os-release | head -3
+$python3 --version
+$free -h
+$df -h /
+$sudo apt update
+$sudo apt install -y python3-venv python3-pip libsndfile1 libportaudio2 alsa-utils
+$mkdir -p ~/bird && cd ~/bird
+$python3 -m venv .venv 
+$source .venv/bin/activate
+$which pip
+$pip install --upgrade pip
+$pip install numpy librosa sounddevice soundfile
+$pip cache purge
+$pip install torch --index-url https://download.pytorch.org/whl/cpu
+$scp -o StrictHostKeyChecking=accept-new ./cnn.pt raspi.local:~/bird/
