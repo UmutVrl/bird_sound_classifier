@@ -24,12 +24,12 @@ python predict.py                 # record 5 s from the microphone and classify
 python predict.py some_bird.wav   # classify a file in 5 s windows
 ```
 
-`predict.py` loads `cnn.pt` (model weights plus label list and normalization statistics). [Add the training command here, e.g. `python src/xx_train_cnn.py`.]
+`predict.py` loads `cnn.pt` (model weights plus label list and normalization statistics).
 
 ## Data
 
-- Recordings come from [Xeno-canto](https://xeno-canto.org) via its API: 100 recordings requested per species (blackbird *Turdus merula*, great tit *Parus major*, robin *Erithacus rubecula*). [Check this wording against your download script.]
-- Only quality A and B recordings were used. [Confirm.]
+- Recordings come from [Xeno-canto](https://xeno-canto.org) via its API: 100 recordings requested per species (blackbird *Turdus merula*, great tit *Parus major*, robin *Erithacus rubecula*).
+- Only quality A and B recordings were used. 
 - Xeno-canto recordings are released by their authors under Creative Commons licenses. **The audio is not included in this repository.** The recording IDs are used as clip file names (e.g. `robin_1141058_4.wav`), so every clip can be traced back to its Xeno-canto page.
 - Recordings were cut into 5 s clips: 1959 clips from 284 recordings. After removing near-silent clips (max < -25 dB), 1939 clips remained.
 
