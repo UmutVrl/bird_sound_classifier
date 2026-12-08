@@ -1,5 +1,5 @@
-# bird_sound_classifier
-classify bird sounds using small CNN and TFLite
+# Bird sound classifier: 
+a small CNN that identifies blackbird, great tit, and robin from 5-second audio clips, running in RT on a Raspberry Pi.
 
 Day01: 
 
@@ -147,3 +147,26 @@ $pip install numpy librosa sounddevice soundfile
 $pip cache purge
 $pip install torch --index-url https://download.pytorch.org/whl/cpu
 $scp -o StrictHostKeyChecking=accept-new ./cnn.pt raspi.local:~/bird/
+$scp .\predict.py raspi.local:~/bird/predict.py
+$
+
+.../bird/predict.py 
+Press Enter to record 5 s (type q + Enter to quit)... 
+saved to: ./last_recording.wav
+rms=0.0148  peak=0.147
+great_tit  68%  (max 6.9 dB)  [2054 ms]
+Press Enter to record 5 s (type q + Enter to quit)... 
+saved to: ./last_recording.wav
+rms=0.0404  peak=0.331
+blackbird  99%  (max 14.7 dB)  [5 ms]
+Press Enter to record 5 s (type q + Enter to quit)... 
+saved to: ./last_recording.wav
+rms=0.0351  peak=0.422
+robin  84%  (max 13.1 dB)  [4 ms]
+
+Conclusion
+
+- ALSA device needs to be checked on the Pi side
+- Using A ad B quality sounds during training effects RT accuracy
+- in RT Robin & Great Tit confusion is bigger than model predictions
+- 
