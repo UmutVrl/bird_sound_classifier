@@ -75,6 +75,8 @@ svm_rbf CV macro-F1 0.784 +- 0.077 | val macro-F1 0.808
 
 Day03: 
 
+- SVM Test
+
               precision    recall  f1-score   support
 
    blackbird       1.00      0.96      0.98        48
@@ -110,7 +112,7 @@ CNN: best validation macro-F1 0.872
 
 Day04: 
 
-- CNN test and decision
+- CNN Test and Model Decision
 test clips: 274
 CNN test macro-F1 0.835
 [[46  0  2]
@@ -166,7 +168,13 @@ robin  84%  (max 13.1 dB)  [4 ms]
 
 Conclusion
 
-- ALSA device needs to be checked on the Pi side
+- ALSA showed that program must match the hardware's exact rate and format
 - Using A ad B quality sounds during training effects RT accuracy
 - in RT Robin & Great Tit confusion is bigger than model predictions
-- 
+- RT Test source as YT videos is a poor proxy (added extra artifacts such as compression and speaker distortion)
+- (TODO) Level Handling: normalize recordings to a typical training level or per clip in both training and inference
+- (TODO) Random Noise and Gain addition during training
+- (TODO) More sound data especially C and D qualities
+- (TODO) Create 20-30 field test sounds using Pi mic
+- (TODO) PRetrained audio model specific for bird sounds might be a better way to do so.
+- (TODO) quantization, and a container setup.
