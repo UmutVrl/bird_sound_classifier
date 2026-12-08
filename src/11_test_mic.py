@@ -3,6 +3,7 @@ import numpy as np
 import soundfile as sf
 from pathlib import Path
 
+
 print(sd.query_devices())
 print("\nDefault (in, out):", sd.default.device)
 

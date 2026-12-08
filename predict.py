@@ -21,11 +21,9 @@ net = nn.Sequential(block(1, 16), block(16, 32), block(32, 64),
 net.load_state_dict(ck["state"])
 net.eval()
 
-
 def to_mel(y):
     m = librosa.feature.melspectrogram(y=y, sr=SR, n_fft=1024, hop_length=512, n_mels=64)
     return librosa.power_to_db(m).astype("float32")
-
 
 def classify(y):
     if len(y) < CLIP:
@@ -39,7 +37,6 @@ def classify(y):
         p = torch.softmax(net(x), 1)[0].numpy()
     k = int(p.argmax())
     return labels[k], float(p[k]), m.max()
-
 
 def record(seconds=5):
     try:
@@ -58,7 +55,6 @@ def record(seconds=5):
         print(f"rms={np.sqrt((y ** 2).mean()):.4f}  peak={np.abs(y).max():.3f}")
     return y
 
-
 def report(y):
     t = time.time()
     lab, conf, mx = classify(y)
@@ -67,7 +63,6 @@ def report(y):
         print(f"too quiet (max {mx:.1f} dB) -> no bird  [{dt*1000:.0f} ms]")
     else:
         print(f"{lab}  {conf*100:.0f}%  (max {mx:.1f} dB)  [{dt*1000:.0f} ms]")
-
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:
